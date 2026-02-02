@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rucha, Will You Be My Valentine? ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 360px;
+            padding: 30px 22px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: popIn 0.6s ease;
+        }
+
+        h1 {
+            color: #e63946;
+            margin-bottom: 5px;
+        }
+
+        .from {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+            min-height: 110px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            width: 120px;
+        }
+
+        .yes {
+            background: #e63946;
+            color: white;
+        }
+
+        .yes:hover {
+            background: #d62828;
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: #f1f1f1;
+            color: #333;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 14px;
+            color: #fff;
+            opacity: 0.9;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hearts {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.6); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="card" id="card">
+    <h1>Rucha ❤️</h1>
+    <div class="from">My baby 💕</div>
+
+    <p id="message">
+        Will you be my Valentine? 💌
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" onclick="noClicked()">NO 🙈</button>
+    </div>
+</div>
+
+<footer>
+    Made with ❤️ by Niraj
+</footer>
+
+<script>
+    const card = document.getElementById("card");
+    const message = document.getElementById("message");
+
+    const noMessages = [
+        "Are you sure? 🥺<br><br>Will you be my Valentine? 💌",
+        "Really sure? 😶<br><br>I make great dates, just saying… 😌",
+        "Okay but… my mom already likes you 😭❤️",
+        "This is getting awkward 😬<br><br>Still a NO?",
+        "I even planned snacks 🍫 and hugs 🤗",
+        "Last chance 👀💔<br><br>Will you be my Valentine?",
+        "Alright… let’s start over 😌❤️<br><br>Will you be my Valentine? 💌"
+    ];
+
+    let noCount = 0;
+
+    function yesClicked() {
+        document.body.innerHTML = `
+        <style>
+            body {
+                margin: 0;
+                overflow: hidden;
+            }
+            .yes-page {
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background: linear-gradient(135deg, #ff758c, #ff7eb3);
+                font-family: 'Segoe UI', sans-serif;
+                text-align: center;
+                padding: 20px;
+                color: white;
+            }
+            .title {
+                font-size: 42px;
+                text-shadow: 0 0 15px rgba(255,255,255,0.8);
+                animation: glow 1.5s infinite;
+            }
+            .big-heart {
+                font-size: 90px;
+                animation: heartbeat 1.2s infinite;
+                margin: 15px 0;
+            }
+            .text {
+                font-size: 20px;
+                line-height: 1.5;
+            }
+            @keyframes heartbeat {
+                0%,100% { transform: scale(1); }
+                50% { transform: scale(1.3); }
+            }
+            @keyframes glow {
+                0% { opacity: 1; }
+                50% { opacity: 0.8; }
+                100% { opacity: 1; }
+            }
+            .float-heart {
+                position: absolute;
+                bottom: -20px;
+                font-size: 22px;
+                animation: floatUp 6s linear infinite;
+            }
+            @keyframes floatUp {
+                from { transform: translateY(0); opacity: 1; }
+                to { transform: translateY(-110vh); opacity: 0; }
+            }
+        </style>
+
+        <div class="yes-page">
+            <div class="title">SHE SAID YES!!! 💕</div>
+            <div class="big-heart">❤️</div>
+            <div class="text">
+                You just made me the happiest person alive, Rucha 💖<br>
+                Every Valentine is special now… because it’s with you 🌹<br><br>
+                — Niraj ❤️
+            </div>
+        </div>
+        `;
+
+        setInterval(() => {
+            const h = document.createElement("div");
+            h.className = "float-heart";
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = Math.random() * 3 + 4 + "s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, 250);
+    }
+
+    function noClicked() {
+        message.innerHTML = noMessages[noCount];
+        noCount = (noCount + 1) % noMessages.length;
+        card.style.animation = "none";
+        card.offsetHeight;
+        card.style.animation = "popIn 0.6s ease";
+    }
+
+    const heartsContainer = document.querySelector('.hearts');
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }, 300);
+</script>
+
+</body>
+</html>
